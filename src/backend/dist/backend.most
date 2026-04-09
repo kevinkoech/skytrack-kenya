@@ -1,0 +1,29 @@
+// Version: 1.0.0
+type Coords__45384823 = {lat : Float; lon : Float};
+type Coords__706055996 = Coords__45384823;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Timestamp__301639476 = Int;
+type Timestamp__755134249 = Timestamp__301639476;
+type WeatherCache__998606663 =
+  {data : WeatherData__935702729; expiresAt : Timestamp__755134249};
+type WeatherData__935702729 =
+  {
+    coords : Coords__706055996;
+    fetchedAt : Timestamp__755134249;
+    rawJson : Text
+  };
+actor {
+  stable weatherCache :
+    {
+      var root : Node__46230540<Text, WeatherCache__998606663>;
+      var size : Nat__490723111
+    }
+};

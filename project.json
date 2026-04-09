@@ -1,0 +1,23 @@
+{
+  "overview": "A real-time environmental and aviation dashboard for Kenya. Shows live weather (temperature, humidity, pressure), your precise GPS location on a map, current altitude as you move, and a live feed of aircraft passing overhead or nearby — all in one outdoor-focused dashboard.",
+  "features": [
+    "Real-time weather: temperature, humidity, pressure, and feels-like",
+    "Live GPS location tracking with map view centered on Kenya",
+    "Real-time altitude display that updates as you move",
+    "Live aircraft radar showing nearby planes with callsign, altitude, speed, and heading",
+    "Auto-refresh every 30 seconds — no manual reload needed",
+    "Graceful handling when data is unavailable or GPS is loading"
+  ],
+  "category": "tool",
+  "tags": [
+    "weather",
+    "aviation",
+    "geolocation",
+    "kenya",
+    "real-time",
+    "radar",
+    "altitude",
+    "outdoor"
+  ],
+  "last_updated": "2026-04-09T14:57:00.806Z"
+}

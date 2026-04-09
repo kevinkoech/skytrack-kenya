@@ -1,0 +1,52 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type WeatherData = 
+ record {
+   coords: Coords;
+   fetchedAt: Timestamp;
+   rawJson: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type LocationContext = 
+ record {
+   coords: Coords;
+   landmarksJson: text;
+ };
+type Coords = 
+ record {
+   lat: float64;
+   lon: float64;
+ };
+type AircraftData = 
+ record {
+   coords: Coords;
+   fetchedAt: Timestamp;
+   radiusKm: nat;
+   rawJson: text;
+ };
+service : {
+  getAircraft: (lat: float64, lon: float64, radiusKm: nat) -> (AircraftData);
+  getLocationContext: (lat: float64, lon: float64) -> (LocationContext) query;
+  getWeather: (lat: float64, lon: float64) -> (WeatherData);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}
